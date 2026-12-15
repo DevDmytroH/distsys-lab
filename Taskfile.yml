@@ -1,0 +1,50 @@
+# Task runner (https://taskfile.dev). Run "task --list" to see all tasks.
+# Think of it as the "scripts" section of package.json.
+version: "3"
+
+tasks:
+  default:
+    cmds: [task --list]
+    silent: true
+
+  build:
+    desc: Build all binaries into ./bin
+    cmds:
+      - go build -o bin/ ./cmd/...
+
+  run:
+    desc: Run one kvnode locally
+    cmds:
+      - go run ./cmd/kvnode {{.CLI_ARGS}}
+
+  test:
+    desc: Run all tests
+    cmds:
+      - go test ./...
+
+  test:race:
+    desc: Run all tests with the race detector (needs a C compiler on Windows)
+    cmds:
+      - go test -race -count=1 ./...
+
+  cover:
+    desc: Show test coverage in the browser
+    cmds:
+      - go test -coverprofile=coverage.out ./...
+      - go tool cover -html=coverage.out
+
+  fmt:
+    desc: Format code (gofumpt + goimports)
+    cmds:
+      - golangci-lint fmt
+
+  lint:
+    desc: Run linters
+    cmds:
+      - golangci-lint run
+
+  check:
+    desc: Everything CI runs
+    cmds:
+      - task: lint
+      - task: test:race
