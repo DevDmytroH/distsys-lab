@@ -11,6 +11,7 @@ Read these notes in order. Each note compares Go with TypeScript, shows the idio
 | 5 | [Concurrency](05-concurrency.md) | course module 3 (replication) |
 | 6 | [Tooling](06-tooling.md) | your first commit |
 | 7 | [Production practices](07-production-practices.md) | you add a second server or background loop |
+| 8 | [Function design and clean code](08-function-design.md) | course module 1, and again before Raft |
 
 ## Outside resources
 

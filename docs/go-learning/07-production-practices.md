@@ -1,6 +1,6 @@
 # Production practices
 
-These practices come from a real production Go backend with about 17 services. Each one has a reason. Adopt a practice when this repo needs it, not before. The "When" column says when that is.
+These practices are common in production Go backends. Each one has a reason. Adopt a practice when this repo needs it, not before. The "When" column says when that is.
 
 | # | Practice | Why | When |
 |---|---|---|---|

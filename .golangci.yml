@@ -7,7 +7,10 @@ linters:
     - bodyclose     # HTTP response bodies must be closed
     - contextcheck  # pass the context you received, not a new one
     - errorlint     # use errors.Is/As and %w correctly
+    - funlen        # function size, see docs/go-learning/08-function-design.md
     - gocritic      # many small style and bug checks
+    - gocyclo       # cyclomatic complexity
+    - nestif        # deeply nested if blocks
     - gosec         # security checks
     - misspell
     - nilerr        # returning nil when an error was checked
@@ -15,6 +18,12 @@ linters:
     - revive        # the successor of golint
     - unconvert
     - usestdlibvars # http.MethodGet instead of "GET"
+  settings:
+    funlen:
+      lines: -1      # count statements, not lines: a line limit pushes people to cram code
+      statements: 50
+    gocyclo:
+      min-complexity: 15
   exclusions:
     presets:
       - comments
@@ -22,7 +31,7 @@ linters:
       - std-error-handling
     rules:
       - path: _test\.go
-        linters: [gosec]
+        linters: [gosec, funlen, gocyclo, nestif]
 
 formatters:
   enable:
