@@ -6,8 +6,8 @@ Mark a box when it is done.
 
 ## Module 1: Introduction (DDIA ch. 1)
 
-- [ ] Go: [01](go-learning/01-ts-to-go.md) to [04](go-learning/04-testing.md), and A Tour of Go
-- [ ] `internal/storage`: in-memory store with a `sync.RWMutex`, table-driven tests, `-race`
+- [x] Go: [01](go-learning/01-ts-to-go.md) to [04](go-learning/04-testing.md), and A Tour of Go
+- [x] `internal/storage`: in-memory store with a `sync.RWMutex`, table-driven tests, `-race`
 - [ ] `cmd/kvnode`: `GET`, `PUT` and `DELETE /kv/{key}`, 404 for a missing key
 - [ ] `cmd/kvctl`: `get`, `put`, `delete`
 - [ ] `internal/storage`: write-ahead log, so that data survives a restart (test with `t.TempDir()`)
